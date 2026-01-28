@@ -1032,14 +1032,14 @@ class TreeViewController implements Disposable {
         },
         TreeNodeType.Tree_contest
       ),
-      // CreateTreeNodeModel(
-      //   {
-      //     id: Category.RecentContestList,
-      //     name: Category.RecentContestList,
-      //     rootNodeSortId: RootNodeSort.RecentContestList,
-      //   },
-      //   TreeNodeType.Tree_recentContestList
-      // ),
+      CreateTreeNodeModel(
+        {
+          id: Category.RecentContestList,
+          name: Category.RecentContestList,
+          rootNodeSortId: RootNodeSort.RecentContestList,
+        },
+        TreeNodeType.Tree_recentContestList
+      ),
     ];
 
     // 获取每日一题的数据

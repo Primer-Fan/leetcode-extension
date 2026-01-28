@@ -105,10 +105,10 @@ export class RecentContestMediator extends BABAMediator {
       case BabaStr.VSCODE_DISPOST:
         break;
       case BabaStr.StartReadData:
-        // await BABA.getProxy(BabaStr.RecentContestProxy).searchRecentContest();
+        await BABA.getProxy(BabaStr.RecentContestProxy).searchRecentContest();
         break;
       case BabaStr.BABACMD_refresh:
-        // BABA.getProxy(BabaStr.RecentContestProxy).searchRecentContest();
+        BABA.getProxy(BabaStr.RecentContestProxy).searchRecentContest();
         break;
       // case BabaStr.every_minute:
       //   await todayData.checkNeedReadNew();

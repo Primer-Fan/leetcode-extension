@@ -508,6 +508,7 @@ export class TreeDataMediator extends BABAMediator {
       case BabaStr.TreeData_rebuildTreeData:
       case BabaStr.TreeData_searchScoreRangeFinish:
       case BabaStr.TreeData_searchContest:
+      case BabaStr.TreeData_searchRecentContestFinish:
       case BabaStr.ConfigChange_SortStrategy:
         treeDataService.fire();
         break;
