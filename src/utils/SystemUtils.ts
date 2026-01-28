@@ -192,7 +192,12 @@ export async function sysCall(
       for (let arg_index = 1; arg_index < args.length; arg_index++) {
         newargs.push(args[arg_index]);
       }
-      let new_opt = { silent: true, ...options, env: createEnvOption() };
+      // Ensure child process does not inherit inspector flags from the parent
+      // which can cause "address already in use" when the parent is started
+      // with --inspect and the child tries to open the same port.
+      const parentExecArgv: string[] = (process && process.execArgv) || [];
+      const filteredExecArgv = parentExecArgv.filter((v: string) => !/^--inspect(?:-brk)?(?:=.*)?$/.test(v));
+      let new_opt: any = { silent: true, ...options, env: createEnvOption(), execArgv: filteredExecArgv };
       childProc = cp.fork(command, newargs, new_opt);
     } else {
       childProc = cp.spawn(command, args, {
